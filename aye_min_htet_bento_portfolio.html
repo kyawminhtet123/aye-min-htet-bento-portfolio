@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အေးမင်းထက် — Bento Portfolio & Projects</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Myanmar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#14171A',
+                            cardDark: '#1A1E22',
+                            lime: '#B9F73E',
+                            limeHover: '#a6e52a',
+                            lavender: '#B8A6FF',
+                            lavenderLight: '#E9E4FF',
+                            bg: '#F4F5F7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #E3F09B;
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bar-hatched {
+            background: repeating-linear-gradient(
+                -45deg,
+                #2C3238,
+                #2C3238 4px,
+                #20252A 4px,
+                #20252A 8px
+            );
+        }
+        .project-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(20, 23, 26, 0.08);
+            border-color: #B8A6FF;
+        }
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen p-2 sm:p-4 lg:p-6 flex items-center justify-center">
+
+    <!-- Main Dashboard Shell -->
+    <div class="w-full max-w-[1440px] bg-brand-dark rounded-[28px] lg:rounded-[36px] shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[88vh]">
+
+        <!-- Mobile Top Bar -->
+        <div class="lg:hidden flex items-center justify-between px-5 py-4 bg-brand-dark text-white border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-brand-lime flex items-center justify-center text-brand-dark font-extrabold text-sm">
+                    AMH
+                </div>
+                <span class="font-bold text-base tracking-tight">အေးမင်းထက်</span>
+            </div>
+            <button id="mobileMenuBtn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="hidden lg:flex flex-col justify-between w-full lg:w-[250px] xl:w-[265px] bg-brand-dark text-white p-6 shrink-0">
+            <div>
+                <!-- Brand Logo -->
+                <div class="hidden lg:flex items-center gap-3 px-2 mb-10">
+                    <div class="w-9 h-9 rounded-2xl bg-brand-lime flex items-center justify-center text-brand-dark font-extrabold text-xs shadow-lg shadow-brand-lime/20">
+                        AMH
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight block leading-tight">အေးမင်းထက်</span>
+                        <span class="text-[10px] text-gray-400 tracking-wider uppercase">Portfolio Hub</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-1.5" id="sidebarNav">
+                    <button data-view="overview" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white text-brand-dark font-semibold text-sm shadow-sm">
+                        <span class="flex items-center gap-3">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            Overview
+                        </span>
+                        <span id="projectCountBadge" class="px-2 py-0.5 rounded-full bg-brand-lime text-brand-dark text-[11px] font-bold">4</span>
+                    </button>
+                    <button data-view="projects" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-gray-400 hover:text-white hover:bg-white/5 text-sm font-medium">
+                        <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+                        All Projects
+                    </button>
+                    <button data-view="about" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-gray-400 hover:text-white hover:bg-white/5 text-sm font-medium">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        About Me
+                    </button>
+                    <button data-view="owner" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-2xl text-gray-400 hover:text-white hover:bg-white/5 text-sm font-medium">
+                        <span class="flex items-center gap-3">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Owner Settings
+                        </span>
+                        <span class="w-2 h-2 rounded-full bg-brand-lavender"></span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Bottom Section: Profile & Status -->
+            <div class="mt-8 space-y-4">
+                <!-- Sync Status Pill -->
+                <div class="bg-[#1F2429] border border-white/5 rounded-2xl p-3.5 flex items-center gap-3">
+                    <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 animate-pulse"></span>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-semibold text-white" id="syncStatusTitle">Local Demo Mode</p>
+                        <p class="text-[10px] text-gray-400 truncate" id="syncStatusDesc">Connect Firebase in Settings</p>
+                    </div>
+                </div>
+
+                <!-- Owner Card -->
+                <div class="flex items-center gap-3 px-2 pt-2">
+                    <img src="https://placehold.co/80x80/B8A6FF/14171A?text=AMH" alt="အေးမင်းထက်" class="w-10 h-10 rounded-full object-cover border-2 border-white/10">
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-white truncate">အေးမင်းထက်</p>
+                        <p class="text-[11px] text-gray-400 truncate">Creator & Developer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Canvas -->
+        <main class="flex-1 bg-brand-bg rounded-t-[28px] lg:rounded-[30px] lg:m-2.5 p-4 sm:p-6 lg:p-7 overflow-y-auto flex flex-col justify-between">
+            
+            <div>
+                <!-- Header Bar -->
+                <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 id="pageTitle" class="text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">အေးမင်းထက် — Projects</h1>
+                        <p id="pageSubtitle" class="text-xs sm:text-sm text-gray-500 mt-1">ဖန်တီးထားသော project များနှင့် လက်ရာများကို နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်</p>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative flex-1 sm:flex-initial">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input id="searchInput" type="text" placeholder="Search projects..." class="w-full sm:w-52 bg-white border border-gray-200/80 rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-lavender transition">
+                        </div>
+                        <button onclick="switchView('owner')" class="flex items-center gap-2 bg-brand-dark text-white hover:bg-black rounded-full px-4 py-2 text-xs font-semibold transition shadow-sm">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 text-brand-lime"></i>
+                            <span>Add Project</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- VIEW: OVERVIEW (Bento Grid) -->
+                <section id="view-overview" class="space-y-5">
+                    <!-- Top Bento Stats Row -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 lg:gap-5">
+                        
+                        <!-- Hero Intro Card (Col span 5) -->
+                        <div class="xl:col-span-5 bg-brand-cardDark text-white rounded-[28px] p-6 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-36 h-36 bg-brand-lime/10 rounded-full blur-2xl"></div>
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-lime text-[11px] font-semibold mb-4">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brand-lime"></span> Available for Projects
+                                </span>
+                                <h2 class="text-2xl font-bold leading-snug">မင်္ဂလာပါ၊ ကျွန်တော် <span class="text-brand-lime">အေးမင်းထက်</span> ပါ။</h2>
+                                <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                    Web apps, UI/UX designs နှင့် digital tools များကို ခေတ်မီသေသပ်စွာ ဖန်တီးနေပါတယ်။ အောက်က project card တွေကို နှိပ်ပြီး အသေးစိတ် ဝင်ကြည့်နိုင်ပါတယ်။
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+                                <button onclick="switchView('projects')" class="px-4 py-2 rounded-full bg-brand-lime text-brand-dark text-xs font-bold hover:bg-brand-limeHover transition">
+                                    Explore Projects
+                                </button>
+                                <button onclick="switchView('owner')" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20 transition">
+                                    Owner Config
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Total Projects Stat Card (Col span 4) -->
+                        <div class="xl:col-span-4 bg-white rounded-[28px] p-5 border border-gray-200/60 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-dark"></i>
+                                    </span>
+                                    <h3 class="font-semibold text-sm text-brand-dark">Project Summary</h3>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-lime/40 text-brand-dark">Live</span>
+                            </div>
+
+                            <div class="flex items-baseline gap-2 my-3">
+                                <span id="statTotalProjects" class="text-4xl font-bold text-brand-dark">4</span>
+                                <span class="text-xs text-gray-500">Published Projects</span>
+                            </div>
+
+                            <!-- Mini Activity Bars -->
+                            <div class="grid grid-cols-7 gap-2 items-end h-20 pt-2">
+                                <div class="w-full h-[45%] rounded-full bg-brand-lavenderLight"></div>
+                                <div class="w-full h-[70%] rounded-full bg-brand-lavender"></div>
+                                <div class="w-full h-[55%] rounded-full bg-brand-lavenderLight"></div>
+                                <div class="w-full h-[90%] rounded-full bg-brand-lime"></div>
+                                <div class="w-full h-[65%] rounded-full bg-brand-dark"></div>
+                                <div class="w-full h-[80%] rounded-full bg-brand-lavender"></div>
+                                <div class="w-full h-[95%] rounded-full bg-brand-lime"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack Dot Matrix (Col span 3) -->
+                        <div class="xl:col-span-3 bg-white rounded-[28px] p-5 border border-gray-200/60 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i data-lucide="code-2" class="w-3.5 h-3.5 text-brand-dark"></i>
+                                    </span>
+                                    <h3 class="font-semibold text-sm text-brand-dark">Skill Activity</h3>
+                                </div>
+                            </div>
+                            <div id="dotMatrix" class="grid grid-cols-8 gap-1.5 my-2"></div>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <span class="px-2 py-0.5 rounded-full bg-gray-100 text-[10px] font-semibold text-gray-700">HTML/JS</span>
+                                <span class="px-2 py-0.5 rounded-full bg-brand-lavenderLight text-[10px] font-semibold text-indigo-700">UI/UX</span>
+                                <span class="px-2 py-0.5 rounded-full bg-brand-lime/40 text-[10px] font-semibold text-brand-dark">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex flex-wrap items-center gap-2" id="filterPills">
+                            <button data-cat="All" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-dark text-white transition">All</button>
+                            <button data-cat="Web App" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:text-brand-dark transition">Web App</button>
+                            <button data-cat="UI Design" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:text-brand-dark transition">UI Design</button>
+                            <button data-cat="Mobile" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:text-brand-dark transition">Mobile</button>
+                        </div>
+                        <span class="text-xs text-gray-400">Click any project to inspect details</span>
+                    </div>
+
+                    <!-- Dynamic Projects Grid -->
+                    <div id="overviewProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5"></div>
+                </section>
+
+                <!-- VIEW: ALL PROJECTS -->
+                <section id="view-projects" class="hidden space-y-5">
+                    <div id="allProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5"></div>
+                </section>
+
+                <!-- VIEW: ABOUT ME -->
+                <section id="view-about" class="hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-5 bg-white rounded-[28px] p-6 border border-gray-200/60 shadow-sm text-center">
+                            <img src="https://placehold.co/160x160/14171A/B9F73E?text=AMH" alt="အေးမင်းထက်" class="w-28 h-28 rounded-full mx-auto border-4 border-brand-lime object-cover mb-4">
+                            <h2 class="text-2xl font-bold text-brand-dark">အေးမင်းထက်</h2>
+                            <p class="text-sm text-gray-500 mt-1">Independent Creator & Web Developer</p>
+                            <div class="flex justify-center gap-2 mt-5">
+                                <span class="px-3 py-1 rounded-full bg-brand-bg text-xs font-medium text-gray-700">Myanmar</span>
+                                <span class="px-3 py-1 rounded-full bg-brand-lavenderLight text-xs font-semibold text-indigo-700">Bento UI</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-white rounded-[28px] p-6 border border-gray-200/60 shadow-sm space-y-4">
+                            <h3 class="text-lg font-bold text-brand-dark">About This Portfolio</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                ဒီ website က <strong>အေးမင်းထက်</strong> ဖန်တီးထားတဲ့ project တွေကို တစ်နေရာတည်းမှာ စနစ်တကျ ဖော်ပြဖို့ တည်ဆောက်ထားတဲ့ Bento Grid style portfolio ဖြစ်ပါတယ်။ Owner Settings ကနေ cloud config key တွေ ထည့်ပြီး online ပေါ်မှာ project အသစ်တွေ အလွယ်တကူ တင်နိုင်ပါတယ်။
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="p-4 rounded-2xl bg-brand-bg">
+                                    <p class="text-xs text-gray-500">Focus</p>
+                                    <p class="text-sm font-bold text-brand-dark mt-0.5">Modern Web & UI</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-brand-bg">
+                                    <p class="text-xs text-gray-500">Style</p>
+                                    <p class="text-sm font-bold text-brand-dark mt-0.5">High-Contrast Bento</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: OWNER SETTINGS (Config Keys + Add Project) -->
+                <section id="view-owner" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        
+                        <!-- Left: Online Connection Config (Col span 6) -->
+                        <div class="xl:col-span-6 bg-white rounded-[28px] p-6 border border-gray-200/60 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-xl bg-brand-dark text-brand-lime flex items-center justify-center">
+                                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                                    </span>
+                                    <div>
+                                        <h3 class="font-bold text-base text-brand-dark">Online Cloud Config (Firebase)</h3>
+                                        <p class="text-[11px] text-gray-400">လိုအပ်တဲ့ Key တွေ ထည့်ပြီး online ပေါ် ချိတ်ဆက်နိုင်ပါတယ်</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">API Key</label>
+                                    <input id="cfgApiKey" type="text" placeholder="YOUR_FIREBASE_API_KEY" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">Auth Domain</label>
+                                        <input id="cfgAuthDomain" type="text" placeholder="your-app.firebaseapp.com" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">Project ID</label>
+                                        <input id="cfgProjectId" type="text" placeholder="your-project-id" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">Storage Bucket</label>
+                                        <input id="cfgStorageBucket" type="text" placeholder="your-app.appspot.com" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">App ID</label>
+                                        <input id="cfgAppId" type="text" placeholder="1:000000:web:xxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-brand-bg border border-gray-200/80 space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-brand-dark flex items-center gap-1.5">
+                                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                            Owner Authentication (Secure)
+                                        </span>
+                                        <span id="authStateBadge" class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 text-[10px] font-semibold">Signed Out</span>
+                                    </div>
+                                    <p class="text-[11px] text-gray-500 leading-relaxed">
+                                        Passcode အစား Firebase Google Sign-In သုံးထားသောကြောင့် Owner အကောင့်ဖြင့် login ဝင်မှသာ Project အသစ်တင်ခွင့်/ပြင်ခွင့် ရရှိပါမည်။
+                                    </p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" onclick="simulateOwnerLogin()" class="px-3.5 py-2 rounded-xl bg-brand-dark text-white text-[11px] font-semibold hover:bg-black transition flex items-center gap-1.5">
+                                            <i data-lucide="log-in" class="w-3.5 h-3.5 text-brand-lime"></i>
+                                            Sign in as Owner (Google)
+                                        </button>
+                                        <button type="button" onclick="copySecurityRules()" class="px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-brand-dark text-[11px] font-semibold hover:bg-gray-50 transition">
+                                            Copy Firestore Rules
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                                    <button onclick="saveCloudConfig()" class="px-5 py-2.5 rounded-xl bg-brand-dark text-white text-xs font-semibold hover:bg-black transition">
+                                        Save & Connect Online
+                                    </button>
+                                    <button onclick="copyConfigTemplate()" class="px-4 py-2.5 rounded-xl bg-brand-bg text-brand-dark text-xs font-semibold hover:bg-gray-200 transition">
+                                        Copy JSON Template
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-gray-400 pt-1">
+                                    * Code file ထဲက <code class="bg-gray-100 px-1 rounded">OWNER_CLOUD_CONFIG</code> နေရာမှာလည်း တိုက်ရိုက် ဖြည့်ထားနိုင်ပါတယ်။
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right: Add New Project Form (Col span 6) -->
+                        <div class="xl:col-span-6 bg-white rounded-[28px] p-6 border border-gray-200/60 shadow-sm">
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <span class="w-8 h-8 rounded-xl bg-brand-lime text-brand-dark flex items-center justify-center">
+                                    <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-bold text-base text-brand-dark">Add New Project</h3>
+                                    <p class="text-[11px] text-gray-400">Viewer တွေ မြင်ရမယ့် project အသစ် ထည့်သွင်းပါ</p>
+                                </div>
+                            </div>
+
+                            <form id="addProjectForm" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Project Title</label>
+                                    <input id="pTitle" required type="text" placeholder="ဥပမာ - Liquid Glass Bio Site" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
+                                        <select id="pCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                            <option value="Web App">Web App</option>
+                                            <option value="UI Design">UI Design</option>
+                                            <option value="Mobile">Mobile</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1">Status</label>
+                                        <select id="pStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                            <option value="Live">Live</option>
+                                            <option value="In Progress">In Progress</option>
+                                            <option value="Prototype">Prototype</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Live URL / Demo Link</label>
+                                    <input id="pUrl" type="url" placeholder="https://example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Short Description</label>
+                                    <textarea id="pDesc" rows="3" placeholder="Project အကြောင်း အကျဉ်းချုပ် ရေးပါ..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-lavender"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-lime hover:bg-brand-limeHover text-brand-dark text-xs font-bold transition shadow-sm">
+                                    Publish Project
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-8 pt-4 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+                <p>© 2026 <span class="font-semibold text-brand-dark">အေးမင်းထက်</span>. All rights reserved.</p>
+                <p class="font-medium text-brand-dark flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-lime"></span>
+                    Powered by <span class="font-bold">Aye Min Htet</span>
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Project Detail Modal (For Viewers) -->
+    <div id="projectModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-[28px] max-w-lg w-full p-6 shadow-2xl border border-gray-100 relative">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-center gap-2 mb-3">
+                <span id="modalCat" class="px-2.5 py-0.5 rounded-full bg-brand-lavenderLight text-indigo-700 text-[11px] font-semibold">Web App</span>
+                <span id="modalStatus" class="px-2.5 py-0.5 rounded-full bg-brand-lime/50 text-brand-dark text-[11px] font-bold">Live</span>
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-brand-dark">Project Title</h3>
+            <p id="modalDesc" class="text-sm text-gray-600 mt-3 leading-relaxed">Description</p>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
+                <a id="modalLink" href="#" target="_blank" class="flex-1 text-center py-2.5 rounded-xl bg-brand-dark text-white text-xs font-semibold hover:bg-black transition">
+                    Open Live Project ↗
+                </a>
+                <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-gray-100 text-gray-700 text-xs font-semibold hover:bg-gray-200 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-brand-dark text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-lime"></span>
+        <span id="toastText">Notification</span>
+    </div>
+
+    <script>
+        /* =====================================================================
+         * OWNER_CLOUD_CONFIG: ကိုယ့်ရဲ့ Firebase key တွေကို ဒီနေရာမှာ တိုက်ရိုက် ဖြည့်နိုင်ပါတယ်
+         * ===================================================================== */
+        const OWNER_CLOUD_CONFIG = {
+            apiKey: "",             // <-- YOUR_FIREBASE_API_KEY
+            authDomain: "",         // <-- your-app.firebaseapp.com
+            projectId: "",          // <-- your-project-id
+            storageBucket: "",      // <-- your-app.appspot.com
+            messagingSenderId: "",  // <-- optional sender id
+            appId: "",              // <-- 1:000000:web:xxxxxx
+            ownerEmail: "ayeminhtet@gmail.com" // <-- Replace with your real Google Email
+        };
+
+        let isOwnerAuthenticated = false;
+        let projects = [
+            {
+                id: 'p1',
+                title: 'Bento Health Dashboard',
+                category: 'UI Design',
+                status: 'Live',
+                url: 'https://example.com',
+                desc: 'High-contrast dark charcoal sidebar နှင့် lime/lavender accent များဖြင့် ဖန်တီးထားသော responsive health analytics UI ဖြစ်ပါသည်။',
+                color: 'lime'
+            },
+            {
+                id: 'p2',
+                title: 'Liquid Glass Bio Profile',
+                category: 'Web App',
+                status: 'Live',
+                url: 'https://example.com',
+                desc: 'Dark-theme glassmorphism aesthetic ဖြင့် ကိုယ်ရေးအချက်အလက်နှင့် social links များကို စုစည်းဖော်ပြထားသော bio site ဖြစ်ပါသည်။',
+                color: 'lavender'
+            },
+            {
+                id: 'p3',
+                title: 'Creator Task Flow',
+                category: 'Web App',
+                status: 'In Progress',
+                url: 'https://example.com',
+                desc: 'နေ့စဉ် project task တွေကို စီမံခန့်ခွဲနိုင်တဲ့ lightweight web app တစ်ခုဖြစ်ပါသည်။',
+                color: 'dark'
+            },
+            {
+                id: 'p4',
+                title: 'Minimal Mobile Storefront',
+                category: 'Mobile',
+                status: 'Prototype',
+                url: 'https://example.com',
+                desc: 'Mobile-first responsive layout ဖြင့် digital products များကို ရောင်းချနိုင်မည့် storefront UI ဖြစ်ပါသည်။',
+                color: 'lime'
+            }
+        ];
+
+        let activeCategory = 'All';
+
+        // Initialize icons
+        lucide.createIcons();
+
+        // Mobile sidebar toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const sb = document.getElementById('sidebar');
+            sb.classList.toggle('hidden');
+            sb.classList.toggle('flex');
+        });
+
+        // Navigation view switching
+        const navButtons = document.querySelectorAll('#sidebarNav .nav-item');
+        function switchView(viewName) {
+            navButtons.forEach(btn => {
+                const isActive = btn.dataset.view === viewName;
+                if (isActive) {
+                    btn.classList.add('bg-white', 'text-brand-dark', 'font-semibold', 'shadow-sm');
+                    btn.classList.remove('text-gray-400', 'font-medium');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-dark', 'font-semibold', 'shadow-sm');
+                    btn.classList.add('text-gray-400', 'font-medium');
+                }
+            });
+
+            ['overview', 'projects', 'about', 'owner'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+            });
+
+            const titles = {
+                overview: ['အေးမင်းထက် — Projects', 'ဖန်တီးထားသော project များနှင့် လက်ရာများကို နှိပ်၍ ကြည့်ရှုနိုင်ပါသည်'],
+                projects: ['All Projects', 'Project အားလုံးကို စစ်ထုတ်ပြီး ကြည့်ရှုနိုင်ပါသည်'],
+                about: ['About အေးမင်းထက်', 'Creator profile နှင့် portfolio အကြောင်း'],
+                owner: ['Owner Settings', 'Online Cloud Config keys များထည့်သွင်းရန်နှင့် Project အသစ်တင်ရန်']
+            };
+            document.getElementById('pageTitle').textContent = titles[viewName][0];
+            document.getElementById('pageSubtitle').textContent = titles[viewName][1];
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        // Render Dot Matrix
+        const dotMatrix = document.getElementById('dotMatrix');
+        const pattern = [0,1,2,1,0,2,1,0, 1,2,2,1,2,2,2,1, 2,2,1,2,2,2,1,2, 2,2,2,2,1,2,2,2];
+        pattern.forEach(v => {
+            const dot = document.createElement('span');
+            dot.className = 'w-2.5 h-2.5 rounded-full mx-auto';
+            dot.classList.add(v === 0 ? 'bg-gray-100' : v === 1 ? 'bg-brand-lavenderLight' : 'bg-brand-lavender');
+            dotMatrix.appendChild(dot);
+        });
+
+        // Render Project Cards
+        function createCardHTML(p) {
+            const accentBg = p.color === 'lime' ? 'bg-brand-lime' : p.color === 'lavender' ? 'bg-brand-lavender' : 'bg-brand-dark text-white';
+            const badgeStyle = p.status === 'Live'
+                ? 'bg-brand-lime/40 text-brand-dark'
+                : p.status === 'In Progress'
+                ? 'bg-brand-lavenderLight text-indigo-700'
+                : 'bg-gray-100 text-gray-600';
+
+            return `
+                <article onclick="openProjectModal('${p.id}')" class="project-card cursor-pointer bg-white rounded-[26px] p-5 border border-gray-200/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-9 h-9 rounded-2xl ${accentBg} flex items-center justify-center font-bold text-xs">
+                                ${p.title.substring(0, 2).toUpperCase()}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeStyle}">${p.status}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-brand-dark">${p.title}</h4>
+                        <p class="text-xs text-gray-500 mt-2 line-clamp-2 leading-relaxed">${p.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-5 pt-3 border-t border-gray-100 text-[11px]">
+                        <span class="font-medium text-gray-500">${p.category}</span>
+                        <span class="font-bold text-brand-dark flex items-center gap-1">
+                            View Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderProjects() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const filtered = projects.filter(p => {
+                const matchCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchText = p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            document.getElementById('overviewProjectsGrid').innerHTML = filtered.map(createCardHTML).join('') || '<p class="text-xs text-gray-400 col-span-full py-6 text-center">No matching projects found.</p>';
+            document.getElementById('allProjectsGrid').innerHTML = projects.map(createCardHTML).join('');
+            document.getElementById('projectCountBadge').textContent = projects.length;
+            document.getElementById('statTotalProjects').textContent = projects.length;
+            lucide.createIcons();
+        }
+
+        // Category filters
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.dataset.cat;
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.className = 'cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-gray-200 text-gray-600 hover:text-brand-dark transition';
+                });
+                btn.className = 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-dark text-white transition';
+                renderProjects();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderProjects);
+
+        // Modal controls
+        function openProjectModal(id) {
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalCat').textContent = p.category;
+            document.getElementById('modalStatus').textContent = p.status;
+            document.getElementById('modalDesc').textContent = p.desc;
+            const linkEl = document.getElementById('modalLink');
+            linkEl.href = p.url || '#';
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Add Project Form Handler
+        document.getElementById('addProjectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isOwnerAuthenticated) {
+                showToast('Please sign in as Owner first to publish projects.');
+                return;
+            }
+            const newProj = {
+                id: 'p' + Date.now(),
+                title: document.getElementById('pTitle').value.trim(),
+                category: document.getElementById('pCategory').value,
+                status: document.getElementById('pStatus').value,
+                url: document.getElementById('pUrl').value.trim() || '#',
+                desc: document.getElementById('pDesc').value.trim() || 'No description provided.',
+                color: ['lime', 'lavender', 'dark'][projects.length % 3]
+            };
+            projects.unshift(newProj);
+            e.target.reset();
+            renderProjects();
+            switchView('overview');
+            showToast(`Published "${newProj.title}"`);
+        });
+
+        // Owner Authentication (Demo toggle for preview)
+        function simulateOwnerLogin() {
+            isOwnerAuthenticated = !isOwnerAuthenticated;
+            const badge = document.getElementById('authStateBadge');
+            if (isOwnerAuthenticated) {
+                badge.textContent = 'Owner Verified';
+                badge.className = 'px-2 py-0.5 rounded-full bg-brand-lime/60 text-brand-dark text-[10px] font-bold';
+                showToast('Signed in as Owner! You can now publish projects.');
+            } else {
+                badge.textContent = 'Signed Out';
+                badge.className = 'px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 text-[10px] font-semibold';
+                showToast('Signed out of Owner session.');
+            }
+        }
+
+        // Copy recommended Firestore Security Rules
+        function copySecurityRules() {
+            const rules = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projects/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == "${OWNER_CLOUD_CONFIG.ownerEmail}";
+    }
+  }
+}`;
+            const ta = document.createElement('textarea');
+            ta.value = rules;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Firestore Security Rules copied!');
+        }
+
+        // Save Cloud Config Handler
+        function saveCloudConfig() {
+            const apiKey = document.getElementById('cfgApiKey').value.trim();
+            const projectId = document.getElementById('cfgProjectId').value.trim();
+
+            if (!apiKey || !projectId) {
+                showToast('API Key နှင့် Project ID ကို ထည့်သွင်းပေးပါ');
+                return;
+            }
+
+            OWNER_CLOUD_CONFIG.apiKey = apiKey;
+            OWNER_CLOUD_CONFIG.authDomain = document.getElementById('cfgAuthDomain').value.trim();
+            OWNER_CLOUD_CONFIG.projectId = projectId;
+            OWNER_CLOUD_CONFIG.storageBucket = document.getElementById('cfgStorageBucket').value.trim();
+            OWNER_CLOUD_CONFIG.appId = document.getElementById('cfgAppId').value.trim();
+
+            document.getElementById('syncDot').className = 'w-2.5 h-2.5 rounded-full bg-brand-lime shrink-0';
+            document.getElementById('syncStatusTitle').textContent = 'Config Saved';
+            document.getElementById('syncStatusDesc').textContent = `Project: ${projectId}`;
+            showToast('Cloud config saved! Ready for online sync.');
+        }
+
+        // Copy JSON template using execCommand
+        function copyConfigTemplate() {
+            const template = JSON.stringify({
+                apiKey: "YOUR_FIREBASE_API_KEY",
+                authDomain: "your-app.firebaseapp.com",
+                projectId: "your-project-id",
+                storageBucket: "your-app.appspot.com",
+                appId: "1:000000:web:xxxxxx"
+            }, null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = template;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Config JSON template copied!');
+        }
+
+        // Toast helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Initial render
+        renderProjects();
+    </script>
+</body>
+</html>
