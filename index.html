@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aye Min Htet — Portfolio & Projects</title>
+<meta name="description" content="Bento-style portfolio of web apps and UI/UX projects by Aye Min Htet">
+<meta property="og:title" content="Aye Min Htet — Portfolio">
+<meta name="theme-color" content="#14171A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AM Portfolio">
+<link id="favIcon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23B9F73E'/><text x='50' y='66' font-size='44' font-weight='800' font-family='Inter,sans-serif' text-anchor='middle' fill='%2314171A'>AM</text></svg>">
+<link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23B9F73E'/><text x='90' y='118' font-size='78' font-weight='800' font-family='Inter,sans-serif' text-anchor='middle' fill='%2314171A'>AM</text></svg>">
+<script>
+/* Dynamic Web App Manifest for Browser "Install / Add to Home Screen" Shortcut */
+(function(){
+ const icon="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='#14171A'/><rect x='28' y='28' width='456' height='456' rx='92' fill='#B9F73E'/><text x='256' y='325' font-size='210' font-weight='800' font-family='Inter,sans-serif' text-anchor='middle' fill='#14171A'>AM</text></svg>`);
+ const manifest={name:"Aye Min Htet — Portfolio",short_name:"AM Portfolio",description:"IT & Web Engineering Portfolio by Aye Min Htet",start_url:location.href.split('#')[0],display:"standalone",background_color:"#14171A",theme_color:"#14171A",icons:[{src:icon,sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"},{src:icon,sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}]};
+ const link=document.createElement('link');link.rel='manifest';
+ link.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest));
+ document.head.appendChild(link);
+})();
+</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','Noto Sans Myanmar','sans-serif'],mono:['JetBrains Mono','monospace']},colors:{brand:{dark:'#14171A',cardDark:'#1A1E22',lime:'var(--accent, #B9F73E)',limeHover:'var(--accent-hover, #a6e52a)',lavender:'#B8A6FF',lavenderLight:'#E9E4FF',bg:'#F4F5F7'}}}}}
+</script>
+<style type="text/tailwindcss">
+@layer components{
+ .inp{@apply w-full px-3.5 py-2.5 rounded-xl bg-brand-bg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-lavender transition}
+ .lbl{@apply block text-xs font-semibold text-gray-700 mb-1}
+ .btn{@apply relative overflow-hidden select-none rounded-full px-4 py-2 text-xs font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lavender}
+ .btn-dark{@apply btn bg-brand-dark text-white hover:bg-black}
+ .btn-lime{@apply btn bg-brand-lime text-brand-dark font-bold hover:bg-brand-limeHover}
+ .btn-ghost{@apply btn bg-white/10 text-white hover:bg-white/20}
+ .box{@apply bg-white rounded-[28px] p-6 border border-gray-200/60 shadow-sm}
+ .nav-item{@apply btn w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm text-gray-300 hover:text-white hover:bg-white/5 text-left font-medium}
+ .nav-item.on{@apply bg-white text-brand-dark font-semibold shadow-sm hover:bg-white hover:text-brand-dark}
+ .cat-btn{@apply btn px-4 py-1.5 bg-white border border-gray-200 text-gray-600 font-medium}
+ .cat-btn.on{@apply bg-brand-dark text-white border-brand-dark font-semibold}
+ .lang-btn{@apply btn !px-3 !py-1.5 text-gray-600}
+ .lang-btn.on{@apply bg-brand-dark text-white}
+}
+:root{--accent:#B9F73E;--accent-hover:#a6e52a;--page-bg:#E3F09B}
+body[data-theme="cyber"]{--accent:#38BDF8;--accent-hover:#0EA5E9;--page-bg:#CBD5E1}
+body[data-theme="violet"]{--accent:#C4B5FD;--accent-hover:#A78BFA;--page-bg:#DDD6FE}
+body{background:var(--page-bg);font-family:'Inter','Noto Sans Myanmar',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;transition:background .35s ease}
+h1,h2,h3,h4{line-height:1.45}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:9999px}
+/* Subtle IT grid texture for dark hero card */
+.tech-grid{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px}
+/* Touch-driven motion */
+.pcard{position:relative;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;touch-action:manipulation}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(184,166,255,.28),transparent 70%)}
+.pcard:hover{box-shadow:0 16px 32px -12px rgba(20,23,26,.16);border-color:#B8A6FF}
+.pcard:hover::before{opacity:1}
+.pcard:active{transform:scale(.97);transition-duration:.1s}
+body.no-motion .pcard{transform:none!important;transition:box-shadow .2s,border-color .2s}
+.ripple{position:absolute;border-radius:9999px;background:currentColor;opacity:.18;transform:scale(0);pointer-events:none;animation:rp .55s ease-out forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.vin{animation:vin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+#sheet{animation:pop .3s cubic-bezier(.2,1.2,.3,1)}
+@media(max-width:639px){#sheet{animation:sheet .35s cubic-bezier(.2,.9,.3,1);border-radius:28px 28px 0 0!important}}
+.skel{background:linear-gradient(90deg,#eceef1 25%,#f6f7f9 50%,#eceef1 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.bar{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#drawer{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen p-2 sm:p-4 lg:p-6 flex items-center justify-center">
+<div class="w-full max-w-[1440px] bg-brand-dark rounded-[28px] lg:rounded-[36px] shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[88vh] border border-white/5">
+
+<!-- Mobile Top Bar -->
+<div class="lg:hidden flex items-center justify-between px-5 py-4 text-white border-b border-white/10">
+ <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-brand-lime flex items-center justify-center text-brand-dark font-extrabold text-xs tracking-tight">AM</div><span class="font-bold">Aye Min Htet</span></div>
+ <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="btn p-2 bg-white/10"><i data-lucide="menu" class="w-5 h-5"></i></button>
+</div>
+<div id="scrim" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+<!-- Sidebar Navigation -->
+<aside id="drawer" class="fixed lg:static inset-y-0 left-0 z-40 w-[280px] lg:w-[250px] xl:w-[265px] -translate-x-full lg:translate-x-0 flex flex-col justify-between bg-brand-dark text-white p-6 shrink-0">
+ <div>
+  <div class="flex items-center gap-3 px-2 mb-10">
+   <div class="w-9 h-9 rounded-2xl bg-brand-lime flex items-center justify-center text-brand-dark font-extrabold text-sm tracking-tight shadow-lg shadow-brand-lime/20">AM</div>
+   <div><span class="font-bold text-lg block leading-tight">Aye Min Htet</span><span class="text-[11px] font-mono text-gray-400">IT Portfolio Hub</span></div>
+  </div>
+  <nav class="space-y-1.5" id="nav">
+   <button data-view="overview" class="nav-item on"><span class="flex items-center gap-3"><i data-lucide="layout-grid" class="w-4 h-4"></i>Overview</span><span id="badge" class="px-2 py-0.5 rounded-full bg-brand-lime text-brand-dark text-[11px] font-bold">0</span></button>
+   <button data-view="projects" class="nav-item"><span class="flex items-center gap-3"><i data-lucide="folder-kanban" class="w-4 h-4"></i>All Projects</span></button>
+   <button data-view="about" class="nav-item"><span class="flex items-center gap-3"><i data-lucide="user" class="w-4 h-4"></i>About Me</span></button>
+   <button data-view="admin" id="adminNav" class="nav-item hidden"><span class="flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4"></i>Owner Panel</span><span class="w-2 h-2 rounded-full bg-brand-lavender"></span></button>
+   <button data-view="settings" class="nav-item"><span class="flex items-center gap-3"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Settings</span></button>
+  </nav>
+ </div>
+ <div class="mt-8 space-y-4">
+  <button id="installBtn" class="hidden btn w-full bg-white/10 hover:bg-white/15 text-brand-lime flex items-center justify-center gap-2 py-2.5"><i data-lucide="download" class="w-4 h-4"></i><span>Install App</span></button>
+  <div class="flex items-center gap-3 px-2 pt-3 border-t border-white/10">
+   <div class="w-10 h-10 rounded-full bg-brand-lavender text-brand-dark font-bold text-xs flex items-center justify-center border-2 border-white/10">AM</div>
+   <div class="min-w-0"><p class="text-sm font-semibold truncate">Aye Min Htet</p><p class="text-xs text-gray-400 truncate">Creator & Developer</p></div>
+  </div>
+ </div>
+</aside>
+
+<!-- Main Workspace -->
+<main class="flex-1 min-w-0 bg-brand-bg rounded-t-[28px] lg:rounded-[30px] lg:m-2.5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
+ <div>
+  <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+   <div><h1 id="title" class="text-2xl sm:text-3xl font-bold text-brand-dark">Aye Min Htet — Projects</h1><p id="sub" class="text-sm text-gray-600 mt-1"></p></div>
+   <div class="flex items-center gap-2"><div id="lang" role="group" aria-label="Language" class="flex shrink-0 rounded-full bg-white border border-gray-200 p-0.5"><button data-lang="en" class="lang-btn">EN</button><button data-lang="my" class="lang-btn">မြန်မာ</button></div><div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+    <input id="q" type="search" aria-label="Search projects" placeholder="Search projects..." class="w-full md:w-60 bg-white border border-gray-200 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-lavender"></div></div>
+  </header>
+
+  <!-- Overview View -->
+  <section id="v-overview" class="space-y-5">
+   <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-4 lg:gap-5">
+    <div class="xl:col-span-5 bg-brand-cardDark tech-grid text-white rounded-[28px] p-6 shadow-lg flex flex-col justify-between relative overflow-hidden border border-white/5">
+     <div class="absolute -right-8 -top-8 w-40 h-40 bg-brand-lime/15 rounded-full blur-3xl pointer-events-none"></div>
+     <div class="relative">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-lime text-xs font-semibold mb-4"><span class="w-1.5 h-1.5 rounded-full bg-brand-lime animate-pulse"></span><span id="heroBadge">Available for Projects</span></span>
+      <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight">Hi, I'm <span class="text-brand-lime">Aye Min Htet</span>.</h2>
+      <p id="heroBio" class="text-sm text-gray-300 mt-2 leading-relaxed">I build web apps, UI/UX designs and digital tools with a modern, polished feel. Tap a project card to see the details.</p>
+     </div>
+     <div class="relative mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+      <button data-go="projects" class="btn-lime">Explore Projects</button>
+      <span class="text-[11px] font-mono text-gray-400">v2.6 · Full-Stack & UI</span>
+     </div>
+    </div>
+    <div class="xl:col-span-4 bg-white rounded-[28px] p-5 border border-gray-200/60 shadow-sm">
+     <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center"><i data-lucide="layers" class="w-3.5 h-3.5"></i></span><h3 class="font-semibold text-sm">Project Summary</h3></div>
+     <div class="flex items-baseline gap-2 my-3"><span id="total" class="text-4xl font-bold">0</span><span class="text-sm text-gray-600">Projects</span></div>
+     <div class="space-y-2.5" id="bars"></div>
+    </div>
+    <div class="xl:col-span-3 bg-white rounded-[28px] p-5 border border-gray-200/60 shadow-sm flex flex-col justify-between">
+     <div>
+      <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center"><i data-lucide="cpu" class="w-3.5 h-3.5"></i></span><h3 class="font-semibold text-sm">Tech Stack</h3></div>
+      <div class="flex flex-wrap gap-1.5">
+       <span class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-mono font-semibold text-gray-700">HTML/JS</span>
+       <span class="px-2.5 py-1 rounded-full bg-brand-lavenderLight text-xs font-mono font-semibold text-indigo-700">UI/UX</span>
+       <span class="px-2.5 py-1 rounded-full bg-brand-lime/40 text-xs font-mono font-semibold">Firebase</span>
+       <span class="px-2.5 py-1 rounded-full bg-gray-100 text-xs font-mono font-semibold text-gray-700">PWA</span>
+      </div>
+     </div>
+     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-mono text-gray-500"><span>Architecture</span><span class="text-brand-dark font-semibold">Cloud-Ready</span></div>
+    </div>
+   </div>
+   <div class="flex items-center justify-between pt-2"><h3 class="font-bold">Latest projects</h3><button data-go="projects" class="text-xs font-semibold text-gray-600 hover:text-brand-dark">View all</button></div>
+   <div id="g-overview" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5"></div>
+  </section>
+
+  <!-- Projects View -->
+  <section id="v-projects" class="hidden space-y-5">
+   <div class="flex flex-wrap gap-2" id="pills">
+    <button data-cat="All" class="cat-btn on">All</button><button data-cat="Web App" class="cat-btn">Web App</button><button data-cat="UI Design" class="cat-btn">UI Design</button><button data-cat="Mobile" class="cat-btn">Mobile</button>
+   </div>
+   <div id="g-projects" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5"></div>
+  </section>
+
+  <!-- About View -->
+  <section id="v-about" class="hidden">
+   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="box lg:col-span-5 text-center relative overflow-hidden">
+     <div class="w-28 h-28 rounded-full mx-auto border-4 border-brand-lime bg-brand-dark text-brand-lime font-extrabold text-3xl tracking-tight flex items-center justify-center mb-4 shadow-lg">AM</div>
+     <h2 class="text-2xl font-bold">Aye Min Htet</h2><p class="text-sm text-gray-600 mt-1">Independent Creator & Web Developer</p>
+     <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-bg text-xs font-mono text-gray-600"><i data-lucide="terminal" class="w-3.5 h-3.5 text-brand-dark"></i><span>Engineering Modern Web</span></div>
+    </div>
+    <div class="box lg:col-span-7 space-y-4">
+     <h3 class="text-lg font-bold">About This Portfolio</h3>
+     <p class="text-sm text-gray-600 leading-relaxed">This website is a Bento Grid portfolio that showcases projects made by <strong>Aye Min Htet</strong> in one place.</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="p-4 rounded-2xl bg-brand-bg border border-gray-200/50"><p class="text-xs text-gray-500 font-mono">Focus</p><p class="text-sm font-bold mt-0.5">Modern Web & UI Systems</p></div>
+      <div class="p-4 rounded-2xl bg-brand-bg border border-gray-200/50"><p class="text-xs text-gray-500 font-mono">Style</p><p class="text-sm font-bold mt-0.5">High-Contrast Bento</p></div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Viewer Settings View (Saved on Device / No Login Required) -->
+  <section id="v-settings" class="hidden">
+   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="box lg:col-span-7 space-y-5">
+     <div>
+      <h3 class="font-bold text-base">Display & Preferences</h3>
+      <p class="text-xs text-gray-500 mt-0.5">Your settings are saved directly on this device — no sign in required.</p>
+     </div>
+     <div class="space-y-4">
+      <div>
+       <label class="lbl">Accent Theme</label>
+       <div class="grid grid-cols-3 gap-2.5 mt-1.5" id="themePicker">
+        <button type="button" data-theme="lime" class="btn bg-brand-bg border-2 border-gray-200 text-brand-dark py-3 flex flex-col items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#B9F73E] border border-black/10"></span><span>Lime</span></button>
+        <button type="button" data-theme="cyber" class="btn bg-brand-bg border-2 border-gray-200 text-brand-dark py-3 flex flex-col items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#38BDF8] border border-black/10"></span><span>Cyber Blue</span></button>
+        <button type="button" data-theme="violet" class="btn bg-brand-bg border-2 border-gray-200 text-brand-dark py-3 flex flex-col items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-[#C4B5FD] border border-black/10"></span><span>Violet</span></button>
+       </div>
+      </div>
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-brand-bg border border-gray-200/60">
+       <div><p class="text-sm font-semibold text-brand-dark">3D Card Motion & Tilt</p><p class="text-xs text-gray-500">Interactive spotlight and perspective hover effect</p></div>
+       <button id="toggleMotion" type="button" role="switch" aria-checked="true" class="w-12 h-7 rounded-full bg-brand-dark p-1 transition flex items-center justify-end"><span class="w-5 h-5 rounded-full bg-brand-lime shadow-sm transition"></span></button>
+      </div>
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-brand-bg border border-gray-200/60">
+       <div><p class="text-sm font-semibold text-brand-dark">Language</p><p class="text-xs text-gray-500">Switch between English and Burmese</p></div>
+       <div class="flex rounded-full bg-white border border-gray-200 p-0.5"><button type="button" data-lang-set="en" class="lang-btn on">EN</button><button type="button" data-lang-set="my" class="lang-btn">မြန်မာ</button></div>
+      </div>
+     </div>
+    </div>
+    <div class="box lg:col-span-5 space-y-4 flex flex-col justify-between">
+     <div class="space-y-2">
+      <div class="w-11 h-11 rounded-2xl bg-brand-dark text-brand-lime flex items-center justify-center font-extrabold text-sm">AM</div>
+      <h3 class="font-bold text-base">Install Shortcut</h3>
+      <p class="text-sm text-gray-600">Add this portfolio to your home screen or desktop for instant, app-like access.</p>
+     </div>
+     <div class="space-y-2 pt-3 border-t border-gray-100">
+      <button id="installBtn2" class="hidden btn-lime w-full py-2.5 flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i><span>Install App</span></button>
+      <p id="installHint" class="text-xs text-gray-500">In your browser menu, tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+      <button id="resetPrefs" type="button" class="btn bg-gray-100 text-gray-700 w-full py-2.5 mt-2">Reset device settings</button>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Owner Admin View -->
+  <section id="v-admin" class="hidden">
+   <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+    <div class="box xl:col-span-8">
+     <h3 id="fTitle" class="font-bold text-base mb-4">Add project</h3>
+     <form id="form" class="space-y-3">
+      <input type="hidden" id="pId">
+      <div><label class="lbl" for="pTitle">Title</label><input id="pTitle" required maxlength="100" class="inp"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+       <div><label class="lbl" for="pCat">Category</label><select id="pCat" class="inp"><option>Web App</option><option>UI Design</option><option>Mobile</option></select></div>
+       <div><label class="lbl" for="pStatus">Status</label><select id="pStatus" class="inp"><option>Live</option><option>In Progress</option><option>Prototype</option></select></div>
+      </div>
+      <div><label class="lbl" for="pUrl">Live URL (https://)</label><input id="pUrl" type="url" placeholder="https://example.com" class="inp"></div>
+      <div><label class="lbl" for="pDesc">Description</label><textarea id="pDesc" rows="5" placeholder="Write a full, detailed description (no character limit)..." class="inp"></textarea></div>
+      <div><label class="lbl" for="pDescMy">Description (Burmese, optional)</label><textarea id="pDescMy" rows="4" placeholder="မြန်မာလို အသေးစိတ် ဖော်ပြချက် (မထည့်လည်းရပါသည်)..." class="inp"></textarea></div>
+      <div class="flex gap-2"><button class="btn-lime flex-1 py-2.5" type="submit">Publish</button><button id="cancel" type="button" class="btn bg-gray-100 text-gray-700 hidden">Cancel</button></div>
+     </form>
+    </div>
+    <div class="xl:col-span-4 space-y-5">
+     <div class="box space-y-3">
+      <h3 class="font-bold text-base">Owner</h3>
+      <p id="who" class="text-sm text-gray-600 break-all font-mono"></p>
+      <button id="out" class="btn-dark w-full py-2.5">Sign out</button>
+     </div>
+     <div class="box space-y-3">
+      <h3 class="font-bold text-base">Website Settings</h3>
+      <form id="siteForm" class="space-y-3">
+       <div><label class="lbl" for="sBadge">Hero Badge Text</label><input id="sBadge" placeholder="Available for Projects" class="inp"></div>
+       <div><label class="lbl" for="sBio">Hero Bio</label><textarea id="sBio" rows="3" placeholder="Short introduction..." class="inp"></textarea></div>
+       <div><label class="lbl" for="sFooterUrl">Footer Name Link (https://)</label><input id="sFooterUrl" type="url" placeholder="https://github.com/..." class="inp"></div>
+       <button class="btn-dark w-full py-2.5" type="submit">Save Website Settings</button>
+      </form>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <!-- Footer -->
+ <footer class="mt-8 pt-4 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-600">
+  <p>© 2026 <a id="footerLink" href="#about" class="font-semibold text-brand-dark hover:underline underline-offset-2 transition">Aye Min Htet</a>. All rights reserved.</p>
+  <button id="login" class="btn px-3 py-1.5 bg-white border border-gray-200 text-gray-600 flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Owner sign in</button>
+ </footer>
+</main>
+</div>
+
+<!-- Project Details / "See more.." Pop-up Modal -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div id="sheet" class="bg-white sm:rounded-[28px] max-w-lg w-full max-h-[85vh] flex flex-col p-6 pt-3 shadow-2xl relative">
+  <div id="grab" class="sm:hidden mx-auto w-12 h-1.5 rounded-full bg-gray-300 mb-4 touch-none cursor-grab shrink-0"></div>
+  <button id="mClose" aria-label="Close" class="btn absolute top-4 right-4 w-9 h-9 !p-0 bg-gray-100 flex items-center justify-center hidden sm:flex"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <div class="flex items-center gap-2 mb-3 shrink-0"><span id="mCat" class="px-2.5 py-0.5 rounded-full bg-brand-lavenderLight text-indigo-700 text-xs font-semibold"></span><span id="mStatus" class="px-2.5 py-0.5 rounded-full bg-brand-lime/50 text-xs font-bold"></span></div>
+  <h3 id="mTitle" class="text-xl font-bold pr-8 shrink-0"></h3>
+  <div class="overflow-y-auto mt-3 pr-1 flex-1"><p id="mDesc" class="text-sm text-gray-600 whitespace-pre-wrap leading-relaxed"></p></div>
+  <div class="flex gap-3 mt-5 pt-4 border-t border-gray-100 shrink-0"><a id="mLink" target="_blank" rel="noopener noreferrer" class="btn-dark flex-1 text-center py-2.5">Open live project</a><button id="mClose2" class="btn bg-gray-100 text-gray-700">Close</button></div>
+ </div>
+</div>
+
+<!-- Custom In-App Delete Confirmation Modal -->
+<div id="confirmModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true">
+ <div class="bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl space-y-4">
+  <h3 class="text-lg font-bold text-brand-dark">Delete project?</h3>
+  <p id="confirmText" class="text-sm text-gray-600"></p>
+  <div class="flex gap-2.5 pt-2">
+   <button id="confirmCancel" class="btn bg-gray-100 text-gray-700 flex-1 py-2.5">Cancel</button>
+   <button id="confirmYes" class="btn bg-red-600 text-white hover:bg-red-700 flex-1 py-2.5">Delete</button>
+  </div>
+ </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 left-5 sm:left-auto bg-brand-dark text-white text-sm px-4 py-3 rounded-2xl shadow-xl border border-white/10 translate-y-24 opacity-0 transition-all duration-300 z-[60] flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-lime"></span><span id="tt"></span></div>
+
+<script type="module">
+/* Firebase config ကို ဒီမှာ ဖြည့်ပါ (web config သည် လျို့ဝှက်ချက် မဟုတ်ပါ၊ လုံခြုံရေးက Firestore rules မှာ ရှိသည်) */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyDrJGXDoRonHi_JvikaHyPQqDRrogH8QnI",
+  authDomain:"aye-min-htet-bento-portfolio.firebaseapp.com",
+  projectId:"aye-min-htet-bento-portfolio",
+  appId:"1:1005907885393:web:fe9e76b9b5a70b7b5da770"
+};
+
+const SEED=[
+ {id:'p1',title:'Bento Health Dashboard',category:'UI Design',status:'Live',url:'https://example.com',desc:'A responsive health analytics UI with a dark charcoal sidebar and lime/lavender accents.',descMy:'Dark charcoal sidebar နှင့် lime/lavender accent များဖြင့် ဖန်တီးထားသော responsive health analytics UI ဖြစ်ပါသည်။'},
+ {id:'p2',title:'Liquid Glass Bio Profile',category:'Web App',status:'Live',url:'https://example.com',desc:'A bio site with a glassmorphism look that gathers personal info and social links.',descMy:'Glassmorphism aesthetic ဖြင့် ကိုယ်ရေးအချက်အလက်နှင့် social links များကို စုစည်းထားသော bio site ဖြစ်ပါသည်။'},
+ {id:'p3',title:'Creator Task Flow',category:'Web App',status:'In Progress',url:'https://example.com',desc:'A lightweight web app for managing daily project tasks.',descMy:'နေ့စဉ် project task တွေကို စီမံခန့်ခွဲနိုင်တဲ့ lightweight web app တစ်ခုဖြစ်ပါသည်။'},
+ {id:'p4',title:'Minimal Mobile Storefront',category:'Mobile',status:'Prototype',url:'https://example.com',desc:'A mobile-first storefront UI for selling digital products.',descMy:'Mobile-first layout ဖြင့် digital products ရောင်းချနိုင်မည့် storefront UI ဖြစ်ပါသည်။'}
+];
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('my',{granularity:'grapheme'}):null;
+const initials=t=>(seg?[...seg.segment(t)].map(s=>s.segment):Array.from(t)).slice(0,2).join('').toUpperCase();
+const hap=()=>navigator.vibrate?.(8);
+const icons=()=>lucide.createIcons();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+let projects=[],loading=true,cat='All',user=null,fb=null,view='overview',editing=null,pendingDeleteId=null;
+let siteSettings={badge:'Available for Projects',bio:'I build web apps, UI/UX designs and digital tools with a modern, polished feel. Tap a project card to see the details.',footerUrl:''};
+
+/* Device-saved Viewer Preferences (no login required) */
+const PREF_KEY='am_viewer_prefs';
+let prefs={theme:'lime',motion:true};
+try{const saved=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(saved.theme)prefs.theme=saved.theme;if(typeof saved.motion==='boolean')prefs.motion=saved.motion}catch{}
+function applyPrefs(){
+ document.body.dataset.theme=prefs.theme;
+ document.body.classList.toggle('no-motion',!prefs.motion);
+ $$('#themePicker button').forEach(b=>{const on=b.dataset.theme===prefs.theme;b.classList.toggle('border-brand-dark',on);b.classList.toggle('border-gray-200',!on);b.classList.toggle('bg-white',on)});
+ const sw=$('toggleMotion');sw.setAttribute('aria-checked',String(prefs.motion));
+ sw.classList.toggle('justify-end',prefs.motion);sw.classList.toggle('justify-start',!prefs.motion);
+ sw.classList.toggle('bg-brand-dark',prefs.motion);sw.classList.toggle('bg-gray-300',!prefs.motion);
+}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch{}}
+$('themePicker').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;prefs.theme=b.dataset.theme;savePrefs();applyPrefs();toast('Theme updated')});
+$('toggleMotion').addEventListener('click',()=>{prefs.motion=!prefs.motion;savePrefs();applyPrefs()});
+$('resetPrefs').addEventListener('click',()=>{prefs={theme:'lime',motion:true};savePrefs();applyPrefs();toast('Settings reset')});
+
+/* PWA Install Prompt */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();deferredPrompt=e;
+ $('installBtn').classList.remove('hidden');$('installBtn2').classList.remove('hidden');
+});
+async function triggerInstall(){
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt();
+ const {outcome}=await deferredPrompt.userChoice;
+ if(outcome==='accepted'){$('installBtn').classList.add('hidden');$('installBtn2').classList.add('hidden');toast('App installed')}
+ deferredPrompt=null;
+}
+$('installBtn').onclick=triggerInstall;$('installBtn2').onclick=triggerInstall;
+
+/* i18n */
+const MY={"Hi, I'm":"မင်္ဂလာပါ၊ ကျွန်တော်",".":"ပါ။","I build web apps, UI/UX designs and digital tools with a modern, polished feel. Tap a project card to see the details.":"Web apps, UI/UX designs နှင့် digital tools များကို ခေတ်မီသေသပ်စွာ ဖန်တီးနေပါတယ်။ Project card ကို နှိပ်ပြီး အသေးစိတ်ကြည့်နိုင်ပါတယ်။","This website is a Bento Grid portfolio that showcases projects made by":"ဒီ website က","in one place.":"ဖန်တီးထားတဲ့ project တွေကို တစ်နေရာတည်းမှာ ဖော်ပြဖို့ တည်ဆောက်ထားတဲ့ Bento Grid style portfolio ဖြစ်ပါတယ်။","Aye Min Htet — Projects":"အေးမင်းထက် — Projects","About Aye Min Htet":"About အေးမင်းထက်","Aye Min Htet — Portfolio & Projects":"အေးမင်းထက် — Portfolio & Projects","Aye Min Htet":"အေးမင်းထက်","Overview":"အနှစ်ချုပ်","All Projects":"Project အားလုံး","About Me":"ကျွန်ုပ်အကြောင်း","Owner Panel":"Owner ထိန်းချုပ်ခန်း","Settings":"ဆက်တင်များ","Creator & Developer":"ဖန်တီးသူနှင့် Developer","Available for Projects":"Project လက်ခံနေပါသည်","Explore Projects":"Project များကြည့်ရန်","Project Summary":"Project အနှစ်ချုပ်","Projects":"Project များ","Tech Stack":"နည်းပညာများ","Latest projects":"နောက်ဆုံး project များ","View all":"အားလုံးကြည့်ရန်","All":"အားလုံး","In Progress":"ဆောင်ရွက်ဆဲ","Independent Creator & Web Developer":"လွတ်လပ်သော ဖန်တီးသူနှင့် Web Developer","About This Portfolio":"ဤ Portfolio အကြောင်း","Focus":"အာရုံစိုက်ချက်","Style":"ပုံစံ","Add project":"Project အသစ်ထည့်ရန်","Edit project":"Project ပြင်ရန်","Title":"ခေါင်းစဉ်","Category":"အမျိုးအစား","Status":"အခြေအနေ","Description":"ဖော်ပြချက်","Description (Burmese, optional)":"ဖော်ပြချက် (မြန်မာ၊ မထည့်လည်းရ)","Publish":"တင်မည်","Cancel":"မလုပ်တော့ပါ","Sign out":"ထွက်မည်","Owner sign in":"Owner ဝင်ရန်","Search projects...":"Project ရှာရန်...","Search projects":"Project ရှာရန်","Open menu":"မီနူးဖွင့်ရန်","Close":"ပိတ်ရန်","Language":"ဘာသာစကား","Open live project":"Live project ဖွင့်ရန်","View details":"အသေးစိတ်ကြည့်ရန်","See more...":"ဆက်ဖတ်ရန်...","Signed out":"ထွက်ပြီးပါပြီ","Deleted":"ဖျက်ပြီးပါပြီ","Install App":"App ထည့်သွင်းရန်","Theme updated":"Theme ပြောင်းပြီးပါပြီ","Settings reset":"Settings မူလအတိုင်း ပြန်ထားပြီးပါပြီ","Website settings saved":"Website settings သိမ်းပြီးပါပြီ","Website Settings":"Website ဆက်တင်များ","Save Website Settings":"Website ဆက်တင် သိမ်းမည်","Display & Preferences":"ပြသမှုနှင့် ဆက်တင်များ","No projects found. Try another search or category.":"Project မတွေ့ပါ။ Search သို့မဟုတ် category ကို ပြောင်းကြည့်ပါ။",". All rights reserved.":". မူပိုင်ခွင့်အားလုံး ရယူပြီး။"};
+const DESC='Bento-style portfolio of web apps and UI/UX projects by Aye Min Htet';
+let lang='en';try{lang=localStorage.getItem('lang')==='my'?'my':'en'}catch{}
+const orig=new WeakMap(),AT={placeholder:'oPh','aria-label':'oAria'};
+const tr=s=>{if(lang!=='my')return s;if(MY[s])return MY[s];for(const k in MY)if(k.endsWith(': ')&&s.startsWith(k))return MY[k]+s.slice(k.length);return s};
+const pd=p=>lang==='my'&&p.descMy||p.desc;
+function applyLang(){
+ document.documentElement.lang=lang;document.title=tr('Aye Min Htet — Portfolio & Projects');
+ document.querySelector('meta[name=description]').content=tr(DESC);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});
+ for(let n;n=w.nextNode();){const o=orig.get(n)??n.nodeValue,k=o.trim();if(!k)continue;const v=lang==='my'?MY[k]:undefined;
+  if(v!==undefined){orig.set(n,o);n.nodeValue=o.replace(k,()=>v)}else if(lang==='en'&&orig.has(n))n.nodeValue=orig.get(n)}
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const a in AT){if(!e.hasAttribute(a))continue;const k=AT[a];e.dataset[k]??=e.getAttribute(a);e.setAttribute(a,lang==='my'&&MY[e.dataset[k]]||e.dataset[k])}});
+ $$('.lang-btn').forEach(b=>{const l=b.dataset.lang||b.dataset.langSet;b.classList.toggle('on',l===lang)});
+}
+function setLang(l){if(l===lang)return;lang=l;try{localStorage.setItem('lang',lang)}catch{}hap();setTitles();render()}
+function setTitles(){$('title').textContent=T[view][0];$('sub').textContent=T[view][1];applyLang()}
+$('lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+$$('[data-lang-set]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.langSet)));
+
+function applySiteSettings(){
+ if(siteSettings.badge)$('heroBadge').textContent=siteSettings.badge;
+ if(siteSettings.bio)$('heroBio').textContent=siteSettings.bio;
+ const fl=$('footerLink'),u=safeUrl(siteSettings.footerUrl);
+ if(u){fl.href=u;fl.target='_blank';fl.rel='noopener noreferrer'}else{fl.href='#about';fl.removeAttribute('target');fl.removeAttribute('rel')}
+ $('sBadge').value=siteSettings.badge||'';
+ $('sBio').value=siteSettings.bio||'';
+ $('sFooterUrl').value=siteSettings.footerUrl||'';
+}
+$('footerLink').addEventListener('click',e=>{if(!safeUrl(siteSettings.footerUrl)){e.preventDefault();go('about')}});
+
+function toast(m){const t=$('toast');$('tt').textContent=tr(m);t.classList.remove('translate-y-24','opacity-0');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('translate-y-24','opacity-0'),2800)}
+
+/* Ripple + haptic */
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('.btn,.nav-item,.cat-btn,.btn-dark,.btn-lime,.btn-ghost');if(!b)return;hap();if(reduce)return;
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+ s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+ b.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+});
+/* Card spotlight + tilt */
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||reduce||!prefs.motion)return;const c=e.target.closest('.pcard');if(!c)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+ c.style.setProperty('--ry',(x-.5)*6+'deg');c.style.setProperty('--rx',(.5-y)*6+'deg');
+});
+document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.pcard');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+
+function count(el,to){const from=+el.textContent||0;if(reduce||from===to){el.textContent=to;return}
+ const t0=performance.now();(function f(t){const p=Math.min((t-t0)/600,1);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+
+/* Rendering cards (keeps original layout, adds "See more..." for long descriptions) */
+const badge=s=>s==='Live'?'bg-brand-lime/40 text-brand-dark':s==='In Progress'?'bg-brand-lavenderLight text-indigo-700':'bg-gray-100 text-gray-700';
+const accent=i=>['bg-brand-lime','bg-brand-lavender','bg-brand-dark text-white'][i%3];
+function card(p,i){
+ const own=user&&fb?`<span class="flex gap-1.5"><button data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.title)}" class="btn !p-1.5 bg-gray-100 hover:bg-gray-200"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button><button data-del="${esc(p.id)}" aria-label="Delete ${esc(p.title)}" class="btn !p-1.5 bg-red-50 text-red-600 hover:bg-red-100"><i data-lucide="trash-2" class="w-3.5 h-3.5 pointer-events-none"></i></button></span>`:'';
+ const text=pd(p)||'';
+ const isLong=text.length>95||text.includes('\n');
+ return `<article role="button" tabindex="0" data-open="${esc(p.id)}" class="pcard cursor-pointer bg-white rounded-[26px] p-5 border border-gray-200/70 flex flex-col justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-lavender">
+ <div><div class="flex items-center justify-between mb-4"><span class="w-9 h-9 rounded-2xl ${accent(i)} flex items-center justify-center font-bold text-xs">${esc(initials(p.title))}</span><span class="flex items-center gap-2">${own}<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badge(p.status)}">${esc(p.status)}</span></span></div>
+ <h4 class="font-bold text-base">${esc(p.title)}</h4>
+ <p class="text-sm text-gray-600 mt-2 line-clamp-2">${esc(text)}</p>
+ ${isLong?`<span class="inline-block mt-1 text-xs font-semibold text-indigo-600 hover:underline">${tr('See more...')}</span>`:''}</div>
+ <div class="flex items-center justify-between mt-5 pt-3 border-t border-gray-100 text-xs"><span class="font-medium text-gray-600">${esc(p.category)}</span><span class="font-bold flex items-center gap-1">View details<i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span></div></article>`;
+}
+const skeleton=n=>Array(n).fill('<div class="skel h-44 rounded-[26px]"></div>').join('');
+function render(){
+ const q=$('q').value.toLowerCase().trim();
+ const list=projects.filter(p=>(cat==='All'||p.category===cat)&&(p.title+' '+(p.desc||'')).toLowerCase().includes(q));
+ const empty='<p class="text-sm text-gray-600 col-span-full py-10 text-center">No projects found. Try another search or category.</p>';
+ $('g-overview').innerHTML=loading?skeleton(3):projects.slice(0,3).map(card).join('')||empty;
+ $('g-projects').innerHTML=loading?skeleton(6):list.map(card).join('')||empty;
+ $('badge').textContent=projects.length;count($('total'),projects.length);
+ const st=['Live','In Progress','Prototype'],cl=['bg-brand-lime','bg-brand-lavender','bg-brand-dark'];
+ $('bars').innerHTML=st.map((s,i)=>{const n=projects.filter(p=>p.status===s).length;return `<div><div class="flex justify-between text-xs text-gray-600 mb-1"><span>${s}</span><span class="font-semibold text-brand-dark">${n}</span></div><div class="h-2 rounded-full bg-gray-100 overflow-hidden"><div class="bar h-full rounded-full ${cl[i]}" style="width:0" data-w="${projects.length?n/projects.length*100:0}%"></div></div></div>`}).join('');
+ requestAnimationFrame(()=>$$('#bars .bar').forEach(b=>b.style.width=b.dataset.w));
+ icons();applyLang();
+}
+
+/* Views */
+const T={overview:['Aye Min Htet — Projects','Tap a project to see its details'],projects:['All Projects','Filter and browse every project'],about:['About Aye Min Htet','Creator profile and portfolio details'],admin:['Owner Panel','Add, edit projects & website settings'],settings:['Settings','Customize your viewing experience on this device']};
+function setView(v){
+ if(v==='admin'&&!(user&&fb))v='overview';
+ view=v;
+ $$('#nav .nav-item').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+ ['overview','projects','about','admin','settings'].forEach(n=>{const s=$('v-'+n);s.classList.toggle('hidden',n!==v);if(n===v){s.classList.remove('vin');void s.offsetWidth;s.classList.add('vin')}});
+ setTitles();closeDrawer();
+}
+const go=v=>document.startViewTransition&&!reduce?document.startViewTransition(()=>setView(v)):setView(v);
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)go(b.dataset.view)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('q').addEventListener('input',()=>{if(view!=='projects')setView('projects');render()});
+$('pills').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;$$('.cat-btn').forEach(x=>x.classList.toggle('on',x===b));render()});
+
+/* Mobile drawer */
+function openDrawer(){$('drawer').classList.remove('-translate-x-full');$('scrim').classList.remove('hidden');$('menuBtn').setAttribute('aria-expanded','true')}
+function closeDrawer(){$('drawer').classList.add('-translate-x-full');$('scrim').classList.add('hidden');$('menuBtn').setAttribute('aria-expanded','false')}
+$('menuBtn').onclick=openDrawer;$('scrim').onclick=closeDrawer;
+
+/* Modal + swipe-down sheet */
+let lastFocus;
+function openModal(id){
+ const p=projects.find(x=>x.id===id);if(!p)return;lastFocus=document.activeElement;
+ $('mTitle').textContent=p.title;$('mCat').textContent=p.category;$('mStatus').textContent=p.status;$('mDesc').textContent=pd(p);
+ const u=safeUrl(p.url),a=$('mLink');a.classList.toggle('hidden',!u);if(u)a.href=u;
+ const m=$('modal');m.classList.remove('hidden');m.classList.add('flex');$('mClose2').focus();
+}
+function closeModal(){const m=$('modal');m.classList.add('hidden');m.classList.remove('flex');$('sheet').style.transform='';lastFocus?.focus()}
+['mClose','mClose2'].forEach(i=>$(i).onclick=closeModal);
+$('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeConfirm();closeDrawer()}});
+{const g=$('grab'),s=$('sheet');let y0=null,dy=0;
+ g.addEventListener('pointerdown',e=>{y0=e.clientY;g.setPointerCapture(e.pointerId);s.style.transition='none'});
+ g.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`});
+ g.addEventListener('pointerup',()=>{if(y0===null)return;s.style.transition='transform .25s ease';if(dy>90){hap();closeModal()}else s.style.transform='';y0=null;dy=0});}
+
+/* Custom Confirm Modal (no native confirm()) */
+function openConfirm(id){
+ const p=projects.find(x=>x.id===id);if(!p)return;pendingDeleteId=id;
+ $('confirmText').textContent=`Are you sure you want to delete "${p.title}"? This action cannot be undone.`;
+ const m=$('confirmModal');m.classList.remove('hidden');m.classList.add('flex');
+}
+function closeConfirm(){pendingDeleteId=null;const m=$('confirmModal');m.classList.add('hidden');m.classList.remove('flex')}
+$('confirmCancel').onclick=closeConfirm;
+$('confirmYes').onclick=async()=>{
+ const id=pendingDeleteId;closeConfirm();if(!id||!fb)return;
+ try{await fb.deleteDoc(fb.doc(fb.db,'projects',id));toast('Deleted')}catch(err){toast('Delete not permitted')}
+};
+
+/* Card interactions */
+function grid(e){
+ const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+ if(ed){e.stopPropagation();return startEdit(ed.dataset.edit)}
+ if(dl){e.stopPropagation();return openConfirm(dl.dataset.del)}
+ const c=e.target.closest('[data-open]');if(c)openModal(c.dataset.open);
+}
+['g-overview','g-projects'].forEach(i=>{$(i).addEventListener('click',grid);$(i).addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();openModal(e.target.dataset.open)}})});
+
+/* Admin */
+function startEdit(id){const p=projects.find(x=>x.id===id);if(!p)return;editing=id;
+ $('pId').value=id;$('pTitle').value=p.title;$('pCat').value=p.category;$('pStatus').value=p.status;$('pUrl').value=p.url||'';$('pDesc').value=p.desc||'';$('pDescMy').value=p.descMy||'';
+ $('fTitle').textContent='Edit project';$('cancel').classList.remove('hidden');go('admin')}
+function resetForm(){editing=null;$('form').reset();$('pId').value='';$('fTitle').textContent='Add project';$('cancel').classList.add('hidden')}
+$('cancel').onclick=resetForm;
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!fb||!user)return toast('Sign in as the owner first');
+ const url=$('pUrl').value.trim();if(url&&!safeUrl(url))return toast('URL must start with http:// or https://');
+ const data={title:$('pTitle').value.trim(),category:$('pCat').value,status:$('pStatus').value,url,desc:$('pDesc').value.trim()||'No description provided.',descMy:$('pDescMy').value.trim()};
+ try{
+  if(editing)await fb.setDoc(fb.doc(fb.db,'projects',editing),data,{merge:true});
+  else await fb.addDoc(fb.collection(fb.db,'projects'),{...data,createdAt:fb.serverTimestamp()});
+  toast(editing?`Updated "${data.title}"`:`Published "${data.title}"`);resetForm();cat='All';$$('.cat-btn').forEach(x=>x.classList.toggle('on',x.dataset.cat==='All'));$('q').value='';go('overview');
+ }catch(err){toast(err.code==='permission-denied'?'This account has no write access':'Save failed: '+err.code)}
+});
+
+/* Owner Site Settings Save */
+$('siteForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!fb||!user)return toast('Sign in as the owner first');
+ const fUrl=$('sFooterUrl').value.trim();if(fUrl&&!safeUrl(fUrl))return toast('URL must start with http:// or https://');
+ const data={badge:$('sBadge').value.trim()||'Available for Projects',bio:$('sBio').value.trim(),footerUrl:fUrl};
+ try{await fb.setDoc(fb.doc(fb.db,'settings','site'),data,{merge:true});siteSettings={...siteSettings,...data};applySiteSettings();toast('Website settings saved')}
+ catch(err){toast(err.code==='permission-denied'?'This account has no write access':'Save failed: '+err.code)}
+});
+
+/* Auth state UI */
+function authUI(){
+ const on=!!(user&&fb);$('adminNav').classList.toggle('hidden',!on);$('login').classList.toggle('hidden',on||!fb||location.hash!=='#owner');
+ $('who').textContent=user?user.email:'';
+ if(!on&&view==='admin')setView('overview');render();
+}
+$('login').onclick=async()=>{try{await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider());go('admin')}catch(e){if(e.code!=='auth/popup-closed-by-user')toast('Sign in failed')}};
+$('out').onclick=async()=>{await fb.signOut(fb.auth);toast('Signed out')};
+
+/* Boot */
+async function boot(){
+ applyPrefs();applySiteSettings();setView('overview');
+ if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.projectId){projects=SEED;loading=false;$('login').classList.add('hidden');render();return}
+ try{
+  const v='10.12.2',b='https://www.gstatic.com/firebasejs/'+v+'/';
+  const [A,Au,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+  const app=A.initializeApp(FIREBASE_CONFIG);
+  fb={...Au,...F,auth:Au.getAuth(app),db:F.getFirestore(app)};
+  Au.onAuthStateChanged(fb.auth,u=>{user=u;authUI()});
+  F.onSnapshot(F.query(F.collection(fb.db,'projects'),F.orderBy('createdAt','desc')),s=>{
+   projects=s.docs.map(d=>({id:d.id,...d.data()}));loading=false;render();
+  },err=>{loading=false;projects=SEED;render();toast('Cannot read Firestore: '+err.code)});
+  F.onSnapshot(F.doc(fb.db,'settings','site'),d=>{
+   if(d.exists()){siteSettings={...siteSettings,...d.data()};applySiteSettings()}
+  },()=>{});
+ }catch(e){projects=SEED;loading=false;render();toast('Cannot connect to Firebase')}
+}
+addEventListener('hashchange',()=>fb&&authUI());
+icons();boot();
+</script>
+</body>
+</html>
